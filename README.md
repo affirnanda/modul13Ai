@@ -18,33 +18,7 @@ Aplikasi **Task Manager + AI** ini menggabungkan autentikasi JWT dan manajemen t
 | **Database** | PostgreSQL (nama database: **`modulAi`**) | `localhost:5432` |
 | **AI Provider** | Groq Cloud API (`GROQ_API_KEY`) | HTTPS REST API |
 
----
-
-## Struktur Repositori & Pembagian Kode
-
-```text
-modul13Ai/
-├── modul13Ai-be/                # Backend NestJS (Starter)
-│   ├── prisma/                  # Schema Prisma & migrasi tabel users + tasks (SIAP PAKAI)
-│   ├── src/
-│   │   ├── auth/                # Register, Login, JWT Strategy & JwtAuthGuard (SIAP PAKAI)
-│   │   ├── common/              # Global HTTP Exception Filter (SIAP PAKAI)
-│   │   ├── prisma/              # PrismaModule & PrismaService global (SIAP PAKAI)
-│   │   ├── tasks/               # CRUD Task terproteksi JWT (SIAP PAKAI)
-│   │   ├── ai/                  # [DIKETIK MANUAL OLEH PRAKTIKAN DI MODUL 13]
-│   │   ├── app.module.ts        # [TODO MODUL 13] Daftarkan AiModule di sini
-│   │   └── main.ts              # Bootstrap NestJS, CORS, ValidationPipe, Helmet
-│   └── .env.example             # Template konfigurasi environment Backend
-│
-├── modul13Ai-fe/                # Frontend React + Vite (LENGKAP / SIAP PAKAI)
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── AiTaskComposer.tsx  # Form input bahasa natural -> POST /ai/parse-task
-│   │   │   └── TaskForm.tsx        # Form tambah task & preview draft hasil AI
-│   │   ├── lib/api.ts              # Fetch wrapper dengan Bearer Token otomatis
-│   │   └── App.tsx                 # Halaman Login/Register & Dashboard Task
-│   └── .env.example             # Template konfigurasi environment Frontend
-│
+## Dokumentasi Untuk Install 
 ├── INSTALASI.md                 # Panduan instalasi lengkap dari nol & troubleshooting
 └── README.md                    # Ringkasan repositori ini
 ```
@@ -62,7 +36,7 @@ modul13Ai/
 | `POST` | `/tasks` | Ya | Siap Pakai | Menyimpan task baru ke database |
 | `PATCH` | `/tasks/:id` | Ya | Siap Pakai | Memperbarui status `done` atau isi task |
 | `DELETE` | `/tasks/:id` | Ya | Siap Pakai | Menghapus task berdasarkan `id` |
-| `POST` | `/ai/parse-task` | **Ya** | **Diketik Praktikan** | Mengubah kalimat natural menjadi draft task JSON via Groq |
+
 
 ---
 
@@ -79,4 +53,4 @@ cd modul13Ai
 2. Buat API Key di [Groq Console](https://console.groq.com/keys).
 3. Setup `modul13Ai-be` (`npm install`, salin `.env.example` ke `.env`, `npx prisma migrate dev`, `npm run start:dev`).
 4. Setup `modul13Ai-fe` (`npm install`, salin `.env.example` ke `.env`, `npm run dev`).
-5. Kerjakan modul `src/ai/` di `modul13Ai-be` sesuai panduan praktikum Modul 13.
+

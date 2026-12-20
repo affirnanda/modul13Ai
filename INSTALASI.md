@@ -11,9 +11,8 @@ Dokumen ini memandu praktikan menyiapkan lingkungan pengembangan lokal dari nol,
 4. [Mendapatkan `GROQ_API_KEY`](#4-mendapatkan-groq_api_key)
 5. [Instalasi & Menjalankan Backend (`modul13Ai-be`)](#5-instalasi--menjalankan-backend-modul13ai-be)
 6. [Instalasi & Menjalankan Frontend (`modul13Ai-fe`)](#6-instalasi--menjalankan-frontend-modul13ai-fe)
-7. [Bagian yang Diketik Manual oleh Praktikan (Tugas Modul 13)](#7-bagian-yang-diketik-manual-oleh-praktikan-tugas-modul-13)
-8. [Checklist Pengujian Mandiri](#8-checklist-pengujian-mandiri)
-9. [Troubleshooting (Solusi Error Umum)](#9-troubleshooting-solusi-error-umum)
+7. [Checklist Pengujian Mandiri](#8-checklist-pengujian-mandiri)
+8. [Troubleshooting (Solusi Error Umum)](#9-troubleshooting-solusi-error-umum)
 
 ---
 
@@ -181,17 +180,7 @@ Biarkan terminal Backend tetap berjalan, lalu **buka terminal baru** untuk menja
 
 ---
 
-## 7. Bagian yang Diketik Manual oleh Praktikan (Tugas Modul 13)
 
-Pada kondisi awal setelah clone:
-- Fitur **Register**, **Login**, **Tambah Task Manual**, **Checklist Selesai**, dan **Hapus Task** sudah berjalan 100%.
-- Namun jika Anda menekan tombol **"Buat dengan AI"**, aplikasi akan menampilkan error `Cannot POST /ai/parse-task` karena modul AI di Backend belum dibuat.
-
-### Apa yang Harus Dikerjakan Praktikan?
-Ikuti langkah penulisan kode pada **Modul 13** di dalam folder **`modul13Ai-be`**:
-
-1. Membuat folder & file modul AI pada `modul13Ai-be/src/ai/` (meliputi DTO validasi input, `AiService` untuk memanggil API Groq, `AiController` yang diproteksi `@UseGuards(JwtAuthGuard)`, serta `AiModule`).
-2. Mendaftarkan `AiModule` ke dalam array `imports` pada file `modul13Ai-be/src/app.module.ts` (tepat di baris komentar `// TODO Modul 13: import AiModule di sini`).
 
 ### Kontrak Endpoint yang Diharapkan oleh Frontend
 Agar kode Backend yang Anda ketik langsung terhubung mulus dengan komponen `AiTaskComposer.tsx` di Frontend, pastikan endpoint Anda memenuhi spesifikasi berikut:
@@ -268,18 +257,6 @@ Masih ada terminal lain yang menjalankan server NestJS di port `3001`. Matikan p
    Buka URL yang tampil di terminal (**`http://localhost:5173`**) pada browser Anda.
 
 ---
-
-## 7. Bagian yang Diketik Manual oleh Praktikan (Tugas Modul 13)
-
-Pada kondisi awal setelah clone:
-- Fitur **Register**, **Login**, **Tambah Task Manual**, **Checklist Selesai**, dan **Hapus Task** sudah berjalan 100%.
-- Namun jika Anda menekan tombol **"Buat dengan AI"**, aplikasi akan menampilkan error `Cannot POST /ai/parse-task` karena modul AI di Backend belum dibuat.
-
-### Apa yang Harus Dikerjakan Praktikan?
-Ikuti langkah penulisan kode pada **Modul 13** di dalam folder **`modul13Ai-be`**:
-
-1. Membuat folder & file modul AI pada `modul13Ai-be/src/ai/` (meliputi DTO validasi input, `AiService` untuk memanggil API Groq, `AiController` yang diproteksi `@UseGuards(JwtAuthGuard)`, serta `AiModule`).
-2. Mendaftarkan `AiModule` ke dalam array `imports` pada file `modul13Ai-be/src/app.module.ts` (tepat di baris komentar `// TODO Modul 13: import AiModule di sini`).
 
 ### Kontrak Endpoint yang Diharapkan oleh Frontend
 Agar kode Backend yang Anda ketik langsung terhubung mulus dengan komponen `AiTaskComposer.tsx` di Frontend, pastikan endpoint Anda memenuhi spesifikasi berikut:
